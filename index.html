@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ultimate Quiz Platform</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header class="app-header">
+    <h1>Ultimate Quiz Platform</h1>
+    <div class="header-actions">
+      <button id="themeToggle" class="btn ghost">🌙 Dark</button>
+    </div>
+  </header>
+
+  <!-- SETUP SCREEN -->
+  <main id="setupScreen" class="screen">
+    <section class="card">
+      <h2>Start a New Quiz</h2>
+      <div class="grid-2">
+        <label>
+          <span>Category</span>
+          <select id="categorySelect">
+            <option value="Programming">Programming</option>
+            <option value="Science">Science</option>
+          </select>
+        </label>
+        <label>
+          <span>Difficulty</span>
+          <select id="difficultySelect">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid-2">
+        <label>
+          <span>Questions</span>
+          <input type="number" id="questionCount" min="3" max="8" value="8" />
+          <small>Max questions per category/difficulty: 8</small>
+        </label>
+        <label>
+          <span>Time per Question (sec)</span>
+          <input type="number" id="timePerQuestion" min="5" max="60" value="15" />
+        </label>
+      </div>
+
+      <div class="hints">
+        <p>✅ Points: <strong>+10</strong> per correct + <strong>+1 per unused second</strong> bonus.</p>
+        <p>❤️ You have <strong>3 lives</strong>. Wrong answer = −1 life.</p>
+      </div>
+
+      <button id="startBtn" class="btn primary">Start Quiz</button>
+    </section>
+
+    <section class="card mt">
+      <h3>How it works</h3>
+      <ul class="bullets">
+        <li>Pick a category and difficulty, then start.</li>
+        <li>Answer before time runs out for bonus points.</li>
+        <li>See your detailed review & earn badges.</li>
+        <li>Generate and download a personalized certificate.</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- QUIZ SCREEN -->
+  <main id="quizScreen" class="screen hidden">
+    <section class="card">
+      <div class="quiz-top">
+        <div class="lives" id="lives">❤️❤️❤️</div>
+        <div class="progress-wrap">
+          <div id="progressText">Question 1/8</div>
+          <div class="progress-bar"><div id="progressBar"></div></div>
+        </div>
+        <div class="score-now">Score: <span id="liveScore">0</span></div>
+      </div>
+
+      <div class="timer-wrap">
+        <div id="timerText">15s</div>
+        <div class="timer-bar"><div id="timerBar"></div></div>
+      </div>
+
+      <div id="questionBox" class="question-box">
+        <h2 id="questionText">Question text</h2>
+        <div id="options" class="options"></div>
+      </div>
+
+      <div class="quiz-actions">
+        <button id="skipBtn" class="btn ghost">Skip (−0 life)</button>
+        <button id="nextBtn" class="btn" disabled>Next</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- RESULT SCREEN -->
+  <main id="resultScreen" class="screen hidden">
+    <section class="card">
+      <h2>Results</h2>
+      <p>Category: <strong id="resCategory"></strong> — Difficulty: <strong id="resDifficulty"></strong></p>
+      <p>Score: <strong id="finalScore"></strong></p>
+      <p>Correct: <strong id="correctCount"></strong> / <span id="totalCount"></span></p>
+      <div id="badges" class="badges"></div>
+
+      <h3 class="mt">Review Answers</h3>
+      <div id="reviewList" class="review-list"></div>
+
+      <div class="row mt">
+        <button id="playAgainBtn" class="btn">Play Again</button>
+        <button id="goHomeBtn" class="btn ghost">Home</button>
+      </div>
+    </section>
+
+    <section class="card mt">
+      <h3>Get your Certificate</h3>
+      <div class="grid-3">
+        <label>
+          <span>Your Full Name</span>
+          <input type="text" id="studentName" placeholder="e.g., Sekuru Wilson"/>
+        </label>
+        <label>
+          <span>Certificate Theme</span>
+          <select id="certTheme">
+            <option value="blue">Blue</option>
+            <option value="emerald">Emerald</option>
+            <option value="purple">Purple</option>
+            <option value="gold">Gold</option>
+          </select>
+        </label>
+        <label>
+          <span>Show % on cert</span>
+          <select id="certShowPercent">
+            <option value="yes" selected>Yes</option>
+            <option value="no">No</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row">
+        <button id="genCertBtn" class="btn primary">Generate Certificate</button>
+        <a id="downloadCertLink" class="btn ghost hidden" download="certificate.png">Download</a>
+      </div>
+      <canvas id="certificateCanvas" class="cert-canvas hidden"></canvas>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
